@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+
+*.token
+*.tokens
+*.auth
+*.auth.*
+auth-token*
+token*.json
+.auth/
+.tokens/
