@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["config/**/*.ts"]
+  "include": ["config/**/*.ts", "client/**/*.ts", "tests/**/*.ts"]
 }
