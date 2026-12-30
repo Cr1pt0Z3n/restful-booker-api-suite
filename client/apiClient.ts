@@ -6,6 +6,13 @@ import { config } from "../config/index.js";
 
 const axiosInstance = axios.create({
   baseURL: config.baseUrl,
+  // Dedicated diagnostic runs verified that Axios defaults receive 418
+  // ("I'm a Teapot"), while curl-like headers receive 200. This behaviour
+  // is stable across runs but is not documented by the Restful Booker API.
+  headers: {
+    "User-Agent": "curl/8.5.0",
+    Accept: "*/*",
+  },
 });
 
 export const apiClient = {

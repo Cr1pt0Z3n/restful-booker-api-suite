@@ -43,8 +43,6 @@ if (missingEnvironmentVariables.length > 0) {
 
 export const config = {
   baseUrl,
-  credentials: {
-    username: readRequiredEnvironmentVariable("USERNAME"),
-    password: readRequiredEnvironmentVariable("PASSWORD"),
-  },
+  username: readRequiredEnvironmentVariable("USERNAME"),
+  password: readRequiredEnvironmentVariable("PASSWORD"),
 } as const;

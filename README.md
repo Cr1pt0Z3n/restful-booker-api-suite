@@ -85,6 +85,12 @@ The environment variable is named `API_BASE_URL` because Vitest/Vite shadows `pr
 
 The official documentation labels `/ping` as `"Success 200"`, but the documented example and the live endpoint return HTTP `201` with the body `"Created"`. The test follows the observed live behaviour and asserts status `201` with body `"Created"` rather than the documented `200` label.
 
+### 418 responses from the live API
+
+The Restful Booker API returns HTTP `418` when requests arrive with Axios's default `User-Agent` and `Accept` headers. A dedicated diagnostic confirmed that this behaviour is stable across repeated runs and that curl-like headers yield HTTP `200`. The API does not document this header-dependent behaviour.
+
+The curl-like `User-Agent: curl/8.5.0` and `Accept: */*` headers are therefore applied as client-level defaults in `client/apiClient.ts`, so all requests through the shared Axios instance inherit them.
+
 ## Running in CI
 
 The `test:ci` script runs the suite once without watch mode:
