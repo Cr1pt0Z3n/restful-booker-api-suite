@@ -65,7 +65,19 @@ Configuration is loaded from the process environment or `.env` by `dotenv/config
 | Method | Path | Assertions |
 | --- | --- | --- |
 | GET | `/ping` | Response status is `201`; response body is exactly `"Created"` |
-| GET | `/booking` | Response status is `200`; body is an array; array is non-empty; each item has exactly the `bookingid` key; each `bookingid` is a number |
+| GET | `/booking` | Response status is `200`; body is a non-empty array; each item has exactly `bookingid`; each `bookingid` is a number |
+| POST | `/booking` | Response status is `200`; response has numeric `bookingid` and exact booking payload; booking object matches the full payload |
+| GET | `/booking/{id}` | Response status is `200`; full booking payload round-trips with exact values |
+| PATCH | `/booking/{id}` | Authenticated partial update returns `200`; changed fields update and untouched fields remain unchanged |
+| PUT | `/booking/{id}` | Authenticated full replacement returns `200`; complete replacement matches exact values |
+| DELETE | `/booking/{id}` | Authenticated delete returns live status `201`; subsequent GET returns `404` |
+| PATCH | `/booking/{id}` | Without auth returns live status `403`; invalid token returns live status `403` |
+| GET | `/booking/999999999` | Nonexistent numeric id returns `404` |
+| GET | `/booking/abc` | Non-numeric id returns live status `404` |
+| GET | `/booking` | Every list item validates against `bookingIdSchema` |
+| POST | `/booking` | Response top-level keys are exactly `bookingid` and `booking`; booking object validates against `bookingSchema` |
+| GET | `/booking/{id}` | Created booking validates against `bookingSchema` |
+| POST | `/auth` | Used by mutation and cleanup helpers to obtain a token for authenticated requests |
 
 The tests currently use the live public API. They do not mock HTTP responses.
 
@@ -90,6 +102,10 @@ The official documentation labels `/ping` as `"Success 200"`, but the documented
 The Restful Booker API returns HTTP `418` when requests arrive with Axios's default `User-Agent` and `Accept` headers. A dedicated diagnostic confirmed that this behaviour is stable across repeated runs and that curl-like headers yield HTTP `200`. The API does not document this header-dependent behaviour.
 
 The curl-like `User-Agent: curl/8.5.0` and `Accept: */*` headers are therefore applied as client-level defaults in `client/apiClient.ts`, so all requests through the shared Axios instance inherit them.
+
+### Schema validation complements field assertions
+
+JSON Schema validation checks the contract shape, property types, required fields, and date format. Field-by-field assertions remain necessary because they verify specific business values, exact round-trip values, and expected changes. Schema validation and field assertions therefore address different parts of the test.
 
 ## Running in CI
 
