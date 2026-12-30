@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run test suite
+        run: npm run test:ci -- --reporter=default --reporter=junit --outputFile=vitest-report.xml
+        env:
+          API_BASE_URL: https://restful-booker.herokuapp.com
+          USERNAME: admin
+          PASSWORD: password123
+
+      - name: Upload Vitest report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-report
+          path: vitest-report.xml
+          if-no-files-found: warn

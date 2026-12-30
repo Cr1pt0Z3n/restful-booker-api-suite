@@ -1,5 +1,7 @@
 # Restful Booker API Test Suite
 
+[![Tests](https://github.com/Cr1pt0Z3n/restful-booker-api-suite/actions/workflows/tests.yml/badge.svg)](https://github.com/Cr1pt0Z3n/restful-booker-api-suite/actions/workflows/tests.yml)
+
 API test suite for the Restful Booker public API (`restful-booker.herokuapp.com`), written in TypeScript with Vitest and Axios.
 
 ## What this project is
